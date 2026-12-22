@@ -4,16 +4,196 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Small Batch Studio</title>
+  <meta name="description" content="Software, websites, and guides. Small, useful things for the web and everyday life." />
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 640px; margin: 4rem auto; padding: 0 1.25rem; line-height: 1.6; color: #151f2e; }
-    a { color: #1d4ed8; font-weight: 600; }
+    :root {
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --text: #111113;
+      --muted: #52525b;
+      --border: #18181b;
+      --border-soft: #d4d4d8;
+      --accent: #18181b;
+      --accent-text: #ffffff;
+      --shadow: 4px 4px 0 #18181b;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0c0e;
+        --surface: #16161a;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --border: #3f3f46;
+        --border-soft: #27272a;
+        --accent: #f4f4f5;
+        --accent-text: #0c0c0e;
+        --shadow: 4px 4px 0 #27272a;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 3rem;
+    }
+
+    .hero-banner {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      background: var(--accent);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.85rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    h2 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 1rem;
+    }
+
+    .card {
+      display: block;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--border);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 1.2rem;
+      font-weight: 750;
+      margin: 0 0 0.45rem;
+      color: var(--text);
+    }
+
+    .card-arrow {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .card-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    footer a {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
-  <h1>Small Batch Studio</h1>
-  <p>Projects and public guides:</p>
-  <ul>
-    <li><a href="/personal-digital-security/">Personal Digital Security Guide</a></li>
-  </ul>
+  <main>
+    <img
+      class="hero-banner"
+      src="header-otter.jpg"
+      alt="Monochrome noir comic-book illustration of a hardworking otter blacksmith at an anvil"
+    />
+
+    <header>
+      <span class="eyebrow">Small Batch Studio</span>
+      <h1>Software, Websites &amp; Guides</h1>
+      <p class="subtitle">Small, useful things for the web and everyday life.</p>
+    </header>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Published</h2>
+      <a class="card" href="/personal-digital-security/">
+        <div class="card-title">
+          <span>Personal Digital Security Guide</span>
+          <span class="card-arrow" aria-hidden="true">&rarr;</span>
+        </div>
+        <p class="card-desc">
+          Step-by-step essentials to secure your authenticator app, password vault, Google &amp; Apple accounts, phones, and computers.
+        </p>
+      </a>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Small Batch Studio</span>
+      <a href="https://github.com/smallbatchstudiodev">GitHub</a>
+    </footer>
+  </main>
 </body>
 </html>
